@@ -16,24 +16,25 @@
 </script>
 
 <style>
-  /* Self-contained: no external stylesheets, fonts or scripts. */
+  /* Self-contained: no external stylesheets or scripts. */
+  @font-face{ font-family: 'Atkinson Hyperlegible Next'; src: url(fonts/atkinson-hyperlegible-next.woff2) format('woff2'); font-weight: 200 800; font-display: swap; }
   :root{
-    --serif: Charter, 'Bitstream Charter', 'Sitka Text', Cambria, Georgia, serif;
-    --mono: ui-monospace, 'SF Mono', 'Cascadia Code', Consolas, 'DejaVu Sans Mono', Menlo, monospace;
-    --bg: #0d1117; --surface: #161b22; --text: #e6edf3; --muted: #a8b3bf;
-    --accent: #6cb6ff; --border: #30363d; --on-accent: #04121f;
+    --serif: 'Atkinson Hyperlegible Next', Verdana, sans-serif;
+    --mono: 'Atkinson Hyperlegible Next', Verdana, sans-serif;
+    --bg: #000000; --surface: #1a0603; --text: #f4f4f2; --muted: #c4b9b4;
+    --accent: #ff8257; --border: #4a1a10; --on-accent: #140300;
     color-scheme: dark;
   }
   @media (prefers-color-scheme: light){
     :root:not([data-theme="dark"]){
-      --bg: #ffffff; --surface: #f3f4f6; --text: #16191d; --muted: #4b535c;
-      --accent: #0757b8; --border: #c9d1d9; --on-accent: #ffffff;
+      --bg: #ffffff; --surface: #f4f4f2; --text: #141414; --muted: #55534f;
+      --accent: #9c1a07; --border: #cfcdc8; --on-accent: #ffffff;
       color-scheme: light;
     }
   }
   :root[data-theme="light"]{
-    --bg: #ffffff; --surface: #f3f4f6; --text: #16191d; --muted: #4b535c;
-    --accent: #0757b8; --border: #c9d1d9; --on-accent: #ffffff;
+    --bg: #ffffff; --surface: #f4f4f2; --text: #141414; --muted: #55534f;
+    --accent: #9c1a07; --border: #cfcdc8; --on-accent: #ffffff;
     color-scheme: light;
   }
 
@@ -136,7 +137,7 @@
 <a class="skip-link" href="#main-content">Skip to content</a>
 
 <header class="titlebar">
-  <a href="./">Back to portfolio</a>
+  <a href="./">Back to the city</a>
   <button id="theme-toggle" type="button" hidden>Switch theme</button>
 </header>
 
@@ -167,7 +168,7 @@
         <li><a href="#certifications">6. Certifications and training</a></li>
       </ol>
     </nav>
-    <div class="downloads">
+    <div class="downloads" role="region" aria-label="Downloads and help">
       <p><a href="Bhushan_Ladgaonkar_Resume.pdf">Download PDF version</a></p>
       <p><a href="mailto:bhushanladgaonkar@gmail.com?subject=Accessibility%20problem%20on%20resume.html">Report an accessibility problem</a></p>
     </div>

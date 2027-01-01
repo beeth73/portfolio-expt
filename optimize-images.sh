@@ -12,7 +12,7 @@
 
 set -euo pipefail
 
-IMG_DIR="images"
+IMG_DIR="public/images"
 MAX_WIDTH=1200            # only images wider than this are shrunk; nothing is upscaled
 SKIP_LIST=" B.png "       # space-separated names to leave alone (favicon etc.)
 CLEAN=0
@@ -61,10 +61,10 @@ while IFS= read -r f; do
     converted=$((converted + 1))
     printf "ok      %-50s %6sK -> %6sK\n" "$name" "$((before / 1024))" "$((after / 1024))"
 
-    # Rewrite references: images/NAME.ext  ->  images/NAME.webp
+    # Rewrite references by file name, with or without a folder in front: NAME.ext  ->  NAME.webp
     if [ -n "$REF_FILES" ]; then
         D="$IMG_DIR" NAME="$name" STEM="$stem" \
-            perl -pi -e 's{\Q$ENV{D}/$ENV{NAME}\E}{$ENV{D}/$ENV{STEM}.webp}g' $REF_FILES
+            perl -pi -e 's{(?<![\w.-])\Q$ENV{NAME}\E}{$ENV{STEM}.webp}g' $REF_FILES
     fi
 
     if [ "$CLEAN" -eq 1 ]; then
