@@ -252,7 +252,7 @@ async function begin() {
         if (wanted && wanted.id !== "main") {                 // arrived by a link to a section: show its words, unless the visitor has scrolled already
             let touched = false; const mine = () => { if (!touched) flat() ? wanted.scrollIntoView({ behavior: "instant" }) : goTo(wanted, "instant"); };
             for (const type of ["wheel", "touchmove", "keydown", "pointerdown"]) addEventListener(type, () => { touched = true; }, { once: true, passive: true });
-            mine(); if (document.readyState !== "complete") addEventListener("load", () => setTimeout(mine, 50), { once: true });
+            mine(); const settling = new ResizeObserver(mine); settling.observe($("main")); setTimeout(() => settling.disconnect(), 8000);      // fonts and badges that arrive late move the page: stay with the words
         }
         root.classList.add("ready"); $("tour").hidden = false; drawStill(true); requestAnimationFrame(loop);
         if (!still.matches && innerWidth > 760) setTimeout(() => { if (!flat() && !riding && placeNow() < 0.3) say(fresh(HELLO)); }, 3200);
